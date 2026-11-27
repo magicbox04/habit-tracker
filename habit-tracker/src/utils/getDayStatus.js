@@ -1,0 +1,17 @@
+export function getDayStatus(habits, dayName, dateStr) {
+    const habitsForDay = habits.filter(h => h.expectedDays.includes(dayName));
+        const completedCount = habitsForDay.filter(h => h.completedDates.includes(dateStr)).length;
+
+        if (habitsForDay.length === 0) {
+            return "habit-no-habit-circle"; 
+        }
+        else if (completedCount === 0) {
+            return "habit-empty-circle"
+        }
+        else if (habitsForDay.length === completedCount) {
+            return "habit-completed-circle"
+        }
+        else if (habitsForDay.length > completedCount) {
+            return "habit-partial-circle"
+        }
+}
