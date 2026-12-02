@@ -23,7 +23,7 @@ jobs:
       - run: npx vitest run
       - run: npm run build
 
-   backend-test:
+  backend-test:
     runs-on: ubuntu-latest
     services:
       postgres:
