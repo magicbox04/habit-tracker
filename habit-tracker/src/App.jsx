@@ -31,6 +31,8 @@ export function App() {
 }
 
     useEffect(() => {
+        // Initial data fetch from the server (external system), so setState here is intentional.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchHabits();
     }, []);
 
