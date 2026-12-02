@@ -7,7 +7,12 @@ import authRouter from './routes/auth.js';
 dotenv.config();
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: [
+        'https://habit-tracker-magicbox2.vercel.app',
+        'http://localhost:5173'
+    ]
+}));
 app.use(express.json());
 
 const PORT = process.env.PORT || 3001;
